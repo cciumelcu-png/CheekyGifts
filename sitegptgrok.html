@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Decorează.ro — Decorațiuni handmade de Crăciun</title>
+  <meta name="description" content="Decorații handmade — comandă prin WhatsApp, livrare în toată România." />
+  <style>
+    :root{
+      --beige:#f3e9df;--wood-1:#e0c9b1;--accent:#2e6b3a;--accent-2:#9b4d2b;--muted:#7a695b;
+      --card:#fffdfa;--glass:rgba(255,255,255,0.6);--max-width:1100px;--whatsapp:#25D366;--red:#c43e52;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0;}
+    body{background:linear-gradient(180deg,var(--beige) 0%,#efe6dd 100%);color:#2b2b2b;}
+    .page-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;
+      padding:28px 16px 60px;
+      background-image:repeating-linear-gradient(90deg,rgba(0,0,0,0.02)0px,rgba(0,0,0,0.02)1px,transparent 1px,transparent 14px);}
+    .container{width:100%;max-width:var(--max-width);}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:18px 20px;background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.55));
+      border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,0.08);margin-bottom:26px;backdrop-filter:blur(4px);}
+    .brand{display:flex;gap:12px;align-items:center;}
+    .logo{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--wood-1),#e7d2bf);box-shadow:inset 0 -6px 12px rgba(0,0,0,0.04);
+      border:1px solid rgba(0,0,0,0.06);font-weight:700;color:var(--accent-2);}
+    .site-title{font-size:20px;font-weight:700;color:#2f2f2f}
+    .site-sub{font-size:13px;color:var(--muted)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:center;margin-bottom:26px;}
+    .hero-left{background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.6));
+      border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,0.05);}
+    .hero h1{margin:0 0 8px;font-size:34px;color:#2b2b2b}
+    .hero p{margin:0;color:var(--muted);line-height:1.5}
+    .hero-right{display:flex;flex-direction:column;gap:12px;align-items:center;}
+    .card{background:var(--card);padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);width:100%;}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 28px}
+    .product{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;
+      border:1px solid rgba(0,0,0,0.05);background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.98));}
+    .prod-img{height:150px;border-radius:8px;background:linear-gradient(180deg,#f6f2ee,#efe7db);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+    .prod-title{font-weight:700}
+    .prod-desc{font-size:13px;color:var(--muted)}
+    .prod-row{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800;color:var(--accent-2)}
+    .btn{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+    .btn.whatsapp{background:var(--whatsapp);display:flex;align-items:center;gap:6px;}
+    .btn.whatsapp svg{width:18px;height:18px;}
+    .btn.remove{background:var(--red);padding:4px 8px;font-size:12px;}
+    .order-card{padding:18px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9));
+      box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+    footer{margin-top:26px;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.5));
+      text-align:center;color:var(--muted)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#5da567);
+      color:white;font-weight:700;font-size:13px}
+    .cart-summary{display:none;background:white;padding:16px;border-radius:14px;margin:20px 0;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);position:relative;}
+    .cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .cart-count{background:var(--accent);color:white;border-radius:50%;width:24px;height:24px;
+      display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:14px;}
+    .cart-item span:first-child{flex:1;}
+    .cart-total{font-weight:800;color:var(--accent-2);font-size:16px;margin-top:10px;}
+    .shipping-info{background:var(--wood-1);padding:14px;border-radius:12px;margin:20px 0;
+      font-size:14px;color:#5d4037;text-align:center;}
+    @media(max-width:880px){.hero{grid-template-columns:1fr;}header{flex-direction:column;align-items:flex-start}.brand{margin-bottom:8px}}
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo">Dč</div>
+          <div>
+            <div class="site-title">decorează.ro</div>
+            <div class="site-sub">Magia Crăciunului — creată manual</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#produse">Produse</a>
+          <a for="#comanda">Comandă</a>
+          <a href="#despre">Despre noi</a>
+        </nav>
+      </header>
+
+      <!-- CART SUMMARY -->
+      <div id="cart-summary" class="cart-summary">
+        <div class="cart-header">
+          <h3 style="margin:0;color:var(--accent-2)">Coșul tău</h3>
+          <div id="cart-count" class="cart-count">0</div>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-total" class="cart-total"></div>
+        <button class="btn whatsapp" style="margin-top:12px;width:100%;padding:12px;font-size:15px;" onclick="finalizeWhatsApp()">
+          Trimite comanda pe WhatsApp
+        </button>
+      </div>
+
+      <!-- SHIPPING INFO -->
+      <div class="shipping-info">
+        <strong>Livrăm în TOATĂ ROMÂNIA</strong> prin <strong>FAN Courier / Sameday</strong><br>
+        Taxă livrare: 20-25 RON (confirmată la comandă)<br>
+        <strong>Plată la livrare (ramburs)</strong> sau prin transfer bancar
+      </div>
+
+      <section id="produse">
+        <h2 style="margin:0 0 12px;font-size:22px">Produse</h2>
+        <p style="margin:0 0 12px;color:var(--muted)">Apasă "Adaugă în coș" → apoi finalizează pe WhatsApp.</p>
+        <div class="products">
+
+          <!-- PRODUCT 1 -->
+          <article class="product">
+            <div class="prod-img">
+              <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="#b07b57" stroke-width="1.2" fill="#fff5ec"/>
+                <path d="M12 7v6" stroke="#b07b57" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M9 10h6" stroke="#b07b57" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="prod-title">Glob personalizat</div>
+            <div class="prod-desc">Glob din lemn sau sticlă, gravat/pictat la comandă. Include panglică rustică.</div>
+            <div class="prod-row">
+              <div class="price">45 lei</div>
+              <div><button class="btn" onclick="addToCart('Glob personalizat', 45, this)">Adaugă în coș</button></div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 2 -->
+          <article class="product">
+            <div class="prod-img">BORCAN</div>
+            <div class="prod-title">Borcanul Magiei</div>
+            <div class="prod-desc">Borcan decorat cu bilețele (24 momente), scorțișoară și etichetă personalizată.</div>
+            <div class="prod-row">
+              <div class="price">75 lei</div>
+              <div><button class="btn" onclick="addToCart('Borcanul Magiei', 75, this)">Adaugă în coș</button></div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 3 -->
+          <article class="product">
+            <div class="prod-img">CANĂ</div>
+            <div class="prod-title">Lumânare în cană vintage</div>
+            <div class="prod-desc">Lumânare parfumată turnată în cană ceramică reutilizabilă.</div>
+            <div class="prod-row">
+              <div class="price">60 lei</div>
+              <div><button class="btn" onclick="addToCart('Lumânare în cană', 60, this)">Adaugă în coș</button></div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 4 -->
+          <article class="product">
+            <div class="prod-img">PUP</div>
+            <div class="prod-title">Set cadou mic</div>
+            <div class="prod-desc">Set 3 piese: mic glob, lumânare mini, bilețel personalizat. Ambalaj premium.</div>
+            <div class="prod-row">
+              <div class="price">95 lei</div>
+              <div><button class="btn" onclick="addToCart('Set cadou mic', 95, this)">Adaugă în coș</button></div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 5 -->
+          <article class="product">
+            <div class="prod-img">STAR</div>
+            <div class="prod-title">Ornament pictat</div>
+            <div class="prod-desc">Glob pictat manual cu desene tematice — colecție limitată.</div>
+            <div class="prod-row">
+              <div class="price">80 lei</div>
+              <div><button class="btn" onclick="addToCart('Ornament pictat', 80, this)">Adaugă în coș</button></div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 6 -->
+          <article class="product">
+            <div class="prod-img">COCOA</div>
+            <div class="prod-title">Set Cocoa Kit</div>
+            <div class="prod-desc">Cutie pentru ciocolata calda — ingrediente + rețetă, ambalaj festiv.</div>
+            <div class="prod-row">
+              <div class="price">65 lei</div>
+              <div><button class="btn" onclick="addToCart('Cocoa Kit', 65, this)">Adaugă în coș</button></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="comanda">
+        <h2 style="margin:0 0 10px;font-size:22px">Finalizează comanda</h2>
+        <p style="margin:0 0 12px;color:var(--muted)">Coșul tău apare mai sus. Apasă butonul verde când ești gata.</p>
+        <div class="order-card">
+          <p style="text-align:center;font-weight:600;color:var(--accent-2);margin:0 0 16px;">
+            Completează datele în WhatsApp după ce apeși butonul.
+          </p>
+        </div>
+      </section>
+
+      <section id="despre" style="margin-top:18px">
+        <h2 style="margin:0 0 8px">Despre noi</h2>
+        <p style="margin:0;color:var(--muted)">Suntem patru prieteni, lucrăm împreună la atelierul nostru și creăm decorațiuni handmade, folosind materiale naturale și ambalaje reciclabile. Scopul nostru e să aducem bucurie în sărbători, prin produse cu suflet.</p>
+      </section>
+
+      <footer>
+        © <strong>decorează.ro</strong> • Creat manual cu grijă • WhatsApp: <a href="https://wa.me/40762506339">0762 506 339</a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price, btn) {
+      cart.push({ name, price });
+      btn.innerHTML = 'Adăugat!';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = 'Adaugă în coș';
+        btn.disabled = false;
+      }, 1000);
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const summary = document.getElementById('cart-summary');
+      const itemsDiv = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const countEl = document.getElementById('cart-count');
+
+      if (cart.length === 0) {
+        summary.style.display = 'none';
+        return;
+      }
+
+      summary.style.display = 'block';
+      countEl.textContent = cart.length;
+
+      const grouped = {};
+      cart.forEach(item => {
+        grouped[item.name] = (grouped[item.name] || 0) + 1;
+      });
+
+      itemsDiv.innerHTML = Object.entries(grouped)
+        .map(([name, qty], i) => `
+          <div class="cart-item">
+            <span>${qty} × ${name}</span>
+            <span>${qty * getPrice(name)} lei</span>
+            <button class="btn remove" onclick="removeFromCart(${i})">X</button>
+          </div>
+        `).join('');
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      totalEl.innerHTML = `Total: <strong>${total} lei</strong>`;
+    }
+
+    function getPrice(name) {
+      const prices = {
+        'Glob personalizat': 45,
+        'Borcanul Magiei': 75,
+        'Lumânare în cană': 60,
+        'Set cadou mic': 95,
+        'Ornament pictat': 80,
+        'Cocoa Kit': 65
+      };
+      return prices[name] || 0;
+    }
+
+    function finalizeWhatsApp() {
+      if (cart.length === 0) {
+        alert('Coșul este gol! Adaugă produse mai întâi.');
+        return;
+      }
+
+      const grouped = {};
+      cart.forEach(item => {
+        grouped[item.name] = (grouped[item.name] || 0) + 1;
+      });
+
+      let msg = `Comandă Decorează.ro\n\nPRODUSE:\n`;
+      Object.entries(grouped).forEach(([name, qty]) => {
+        msg += `• ${qty} × ${name} — ${qty * getPrice(name)} lei\n`;
+      });
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      msg += `\nTOTAL: ${total} lei\n\n`;
+      msg += `Nume:\nTelefon:\nAdresă:\nMențiuni:\n\nMulțumesc!`;
+
+      const url = `https://wa.me/40762506339?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
